@@ -6,8 +6,6 @@ If you're calling `python -m`, make sure you're within the cptools2 directory. Y
 cptools2/
 ├── build
 ├── cptools2
-├── cptools2.egg-info
-├── dist
 ├── README.md
 ├── setup.py
 └── tests
