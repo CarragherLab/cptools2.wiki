@@ -24,11 +24,12 @@ Install with `python setup.py install --user`.
 
 cptools2 uses a config file which details:
 
-- An ImageXpress experiment directory to analyse
-- (optional) which selected plates from that experiment to include or exclude
-- The number of imagesets to be analysed in each eddie job
-- The CellProfiler pipeline to be used
-- The location to store the results
+- The ImageXpress experiment to analyse
+- If certain plates should be included/excluded
+- The CellProfiler pipeline to use
+- How many imagesets should each job analyse
+- Where to save the results
+- Where to save the submission commands
 
 An example of a config file:
 
