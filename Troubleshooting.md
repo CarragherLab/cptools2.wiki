@@ -1,6 +1,6 @@
 ### running cptools2 on the config file
 
-If you're calling `python -m`, make sure you're within the cptools2 directory. You should be able to see something like:
+If you're calling `python -m`, make sure you're within the top-level cptools2 directory. You should be able to see something like:
 
 ```
 cptools2/
