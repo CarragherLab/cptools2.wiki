@@ -40,7 +40,7 @@ location: /path/to/output/location
 commands location: /where/to/store/commands
 ```
 
-More examples here (make a separate page for the config file options)
+[More details on config file options](https://github.com/Swarchal/cptools2/wiki/Config-file-options)
 
 ----
 
