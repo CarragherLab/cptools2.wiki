@@ -15,7 +15,13 @@ Install with `python setup.py install --user`.
 
 ----
 
-## CellProfiler pipline
+## CellProfiler pipeline
+
+The cellprofiler pipeline should start with a `LoadData` module, which takes the image information in the form of a csv file which is produced by cptools2.
+
+It's easier to create the pipeline using the normal drag-and-drop interface in cellprofiler to load the images, and extracting metadata from the file paths. Then at the end change it to use the LoadData module.
+
+Channels names in the cellprofiler pipeline need to be W and then numbered, so `W1`, `W2` ... etc.
 
 ----
 
@@ -26,8 +32,8 @@ cptools2 uses a config file which details:
 
 - The ImageXpress experiment to analyse
 - If certain plates should be included/excluded
-- The CellProfiler pipeline to use
 - How many imagesets should each job analyse
+- The CellProfiler pipeline to use
 - Where to save the results
 - Where to save the submission commands
 
