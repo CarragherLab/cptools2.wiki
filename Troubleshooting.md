@@ -1,0 +1,11 @@
+## running cptools2 on the config file
+
+Sometimes eddie's python installation can cause problems, you can call the `__main__.py` file directly on the config file.
+
+```python
+python /path/to/cptools2/cptools2/__main__.py /path/to/config.yml
+```
+
+## cptools2 cannot access ImageXpress directory.
+
+Make sure you're on a staging node, if you're running cptools2 -- it needs to access datastore.
