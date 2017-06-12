@@ -10,4 +10,4 @@ python /path/to/cptools2/cptools2/__main__.py /path/to/config.yml
 
 ### cptools2 cannot access ImageXpress directory.
 
-Make sure you're on a staging node, if you're running cptools2 -- it needs to access datastore.
+Make sure you're on a staging node, cptools2 needs to access datastore to extract metadata from the imagexpress filenames.
