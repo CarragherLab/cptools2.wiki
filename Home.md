@@ -2,6 +2,8 @@
 
 **Setting up CellProfiler jobs to run on eddie3.**
 
+cptools2 automatically creates commands for eddie3 array jobs, and csv files suitable for CellProfiler `LoadData` module.
+
 -----
 
 ## Installation
@@ -55,7 +57,7 @@ commands location: /where/to/store/commands
 
 ----
 
-## Creating commands from the config file
+## Generating commands from the config file
 
 To create the commands and LoadData csv files, first **make sure you're on a staging node** with access to datastore. 
 
