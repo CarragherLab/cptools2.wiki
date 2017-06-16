@@ -87,7 +87,7 @@ The jobs are dependent on one another, so the analysis task will only start runn
 The `-t` flag is which tasks to run. To run all the jobs in your command list, set this from 1 to the number of lines in the command lists (they should all be the same number of lines). In this example `staging.txt`, `cp_commands.txt` and `destaging.txt` each have 288 lines, with one line per command to run.
 
 #### Staging script
-The staging jobs simply copy the images over from datastore to a cluster storage location.
+The staging jobs simply copy the images over from datastore to a cluster storage location. This needs to be run on a staging node.
 
 :warning: If you have lots of images then this can run into several terabytes of data, which may not necessarily fit into scratch space, or may cause problems for other users. If this is the case then split the jobs into smaller sub-jobs using the `-t` flag. You can always run these sub-jobs sequentially using the `-hold_jid` flag on the previous sub-jobs destaging name.
 
@@ -112,6 +112,8 @@ $SEED
 
 The analysis script calls each line of the `cp_commands.txt` file as a separate job. This runs cellprofiler on a batch of images and saves the csv output.
 
+Cellprofiler is not actually installed on the cluster, but instead runs within a virtualenvironment. This means you have a set up a virtualenvironment for each user and the `source ...` command in the analysis script will have to point to virtualenvironment correct for each user.
+
 Dependent on the size of the images or the analysis you may have to adjust the memory requirements. In this example it's set very high (using 2 nodes and 24GB of RAM). You can set this smaller and use a single node, which means more of your jobs will run. Though if you set it too low some jobs will fail due to `MemoryError`s which will appear in the log, and you won't have any csv file in the output location.
 
 The `-l h_rt` flag is the run-time limit of the job. This can be lowered once you know how long the jobs will take.
@@ -128,6 +130,7 @@ The `-l h_rt` flag is the run-time limit of the job. This can be lowered once yo
 #$ -o /exports/eddie/scratch/$USER/study/logs/analysis
 #$ -t 1-288
 
+# allow modules to be loaded
 . /etc/profile.d/modules.sh
 
 module load igmm/apps/hdf5/1.8.16
@@ -135,6 +138,7 @@ module load igmm/apps/python/2.7.10
 module load igmm/apps/jdk/1.8.0_66
 module load igmm/libs/libpng/1.6.18
 
+# activate the cellprofiler virtualenvironment
 source /exports/igmm/eddie/Drug-Discovery/virtualenv-1.10/myVE/bin/activate
 
 SEEDFILE=~/study/commands/cp_commands.txt
@@ -145,6 +149,7 @@ $SEED
 
 #### Destaging script
 
+Destaging removes the image data that was copied in from datastore.
 
 ```bash
 #!/bin/bash
