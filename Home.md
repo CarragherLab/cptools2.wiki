@@ -166,7 +166,11 @@ $SEED
 ----
 
 ## Submitting jobs
-As the jobs are dependent on one another.
+As the jobs are dependent on one another they have to be submitted in the correct order. Using `qsub`, submit in the following order:
+
+1) staging
+2) analysis
+3) destaging
 
 
 ----
