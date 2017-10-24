@@ -82,6 +82,11 @@ This should create the staging, analysis, and destaging commands in the `command
 
 After running cptools2 on the config file, 3 files are saved in the `commands location` (`staging.txt`, `cp_commands.txt` and `destaging.txt`). These 3 files contain a command per line, and will be run as three concurrent array jobs on the cluster.
 
+
+cptools2 creates three default submission scripts (`staging_script.sh`, `analysis_script.sh`, `destaging_script.sh`) which are saved in the `commands location` directory along with the three files of commands. These are a template, and may need to be altered (e.g to increase the run-time-limit for long-running jobs).
+
+### Making your own submission scripts
+
 The jobs are dependent on one another, so the analysis task will only start running once the corresponding staging task has finished. This uses the `-hold_jid_ad` flag on SGE. It's therefore important to give your jobs names so they can run in the correct order.
 
 The `-t` flag is which tasks to run. To run all the jobs in your command list, set this from 1 to the number of lines in the command lists (they should all be the same number of lines). In this example `staging.txt`, `cp_commands.txt` and `destaging.txt` each have 288 lines, with one line per command to run.
