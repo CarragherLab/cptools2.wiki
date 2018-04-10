@@ -80,6 +80,8 @@ This should create the staging, analysis, and destaging commands in the `command
 
 ## Creating submission scripts
 
+**cptools2 automatically creates everything you need to submit the job to the cluster. However, you might need to alter these scripts for more memory, or to batch submit jobs if you run over the 10,000 task limit.**
+
 After running cptools2 on the config file, 3 files are saved in the `commands location` (`staging.txt`, `cp_commands.txt` and `destaging.txt`). These 3 files contain a command per line, and will be run as three concurrent array jobs on the cluster.
 
 
