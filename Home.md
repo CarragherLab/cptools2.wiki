@@ -100,7 +100,9 @@ The staging jobs simply copy the images over from datastore to a cluster storage
 
 :warning: If you have lots of images then this can run into several terabytes of data, which may not necessarily fit into scratch space, or may cause problems for other users. If this is the case then split the jobs into smaller sub-jobs using the `-t` flag. You can always run these sub-jobs sequentially using the `-hold_jid` flag on the previous sub-jobs destaging name.
 
-Another option is to decrease the priority of the staging jobs, this can be altered with the `-p` flag, the lowest priority you can set is -1023. You can also use the `-tc` flag on staging jobs to limit the number of concurrently running staging jobs, e.g `$ -tc 5` will make it so only a maximum of 5 staging jobs will run at a time.
+Another option is to decrease the priority of the staging jobs, this can be altered with the `-p` flag, the lowest priority you can set is -1023.
+
+You can also use the `-tc` flag on staging jobs to limit the number of concurrently running staging jobs, e.g `#$ -tc 5` will make it so only a maximum of 5 staging jobs will run at a time.
 
 ```bash
 #!/bin/bash
