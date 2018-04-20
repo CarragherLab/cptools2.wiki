@@ -65,15 +65,11 @@ commands location: /where/to/store/commands
 
 To create the commands and LoadData csv files, first **make sure you're on a staging node** with access to datastore. 
 
-Then, if you're in the cptools2 directory:
+`cptools2 config.yaml`
 
-```
-python -m cptools2 /path/to/config.yml
-```
+Where `config.yaml` is your configuration file.
 
-Where `config.yml` is your configuration file.
-
-This should create the staging, analysis, and destaging commands in the `commands location`. And, creates a LoadData csv file for each job in the `location` directory.
+This should create the staging, analysis, and destaging commands in the `commands location`. And, creates a LoadData csv file for each job in the `location` directory, as well as the SGE submission scripts, and a final bash script to submit the submission scripts in the correct order.
 
 ----
 
