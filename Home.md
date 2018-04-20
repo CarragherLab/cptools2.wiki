@@ -15,6 +15,8 @@ Go to the cptools2 location (`/exports/igmm/eddie/Drug-Discovery/tools/cptools2`
 When you're within the cptools2 directory you will see a file called `setup.py`.  
 Install with `python setup.py install --user`.
 
+This creates an entry point, so you should be able to use the `cptools2` command from the command line without worrying about python or finding where the cptools2 code is located.
+
 ----
 
 ## CellProfiler pipeline
