@@ -8,7 +8,7 @@ cptools2 automatically creates commands for eddie3 array jobs, and csv files sui
 
 ## Installation
 
-Make sure you're on a worker node, then load python 2.7 with `module load python`.
+Make sure you're on a worker node, then load python 2.7 or 3.3+ with `module load python`.
 
 Go to the cptools2 location (`/exports/igmm/eddie/Drug-Discovery/tools/cptools2`)
 
