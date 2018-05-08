@@ -32,7 +32,7 @@ It's easier to create the pipeline using the normal drag-and-drop interface in c
 Channels names in the cellprofiler pipeline need to be W and then numbered, so `W1`, `W2` ... etc. **NB**: capital 'W'.
 
 #### Exporting data
-The pipelines should end with an `ExportToSpreadsheet` module, with the location set to `elsewhere`.
+The pipelines should end with an `ExportToSpreadsheet` module, with the location set to `default`.
 It's recommended to combine object level data into a single spreadsheet containing all objects. i.e A single csv file for both nuclei and cell-bodies. This means each job produces two spreadsheets, objects (normally called `DATA.csv`) and `Image.csv` for image-level data.
 
 ----
