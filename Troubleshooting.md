@@ -13,4 +13,4 @@ If there is an error that images cannot be found, then double check the file pat
 
 If there is a `MemoryError` near the end of the log, then increase the memory requirements in the submission script. This can be changed with both the `-l h_vmem` and `-pe sharedmem`.
 
-If there is no error and just ends abruptly without finishing, then it has likely hit the hard run-time limit. This can be adjusted with the `-l h_hrt`
+If there is no error and just ends abruptly without finishing, then it has likely hit the hard run-time limit. This can be adjusted with the `-l h_hrt` flag.
